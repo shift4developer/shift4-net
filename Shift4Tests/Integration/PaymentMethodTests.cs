@@ -137,6 +137,30 @@ namespace Shift4Tests.Integration
             Assert.NotNull(created.GooglePay.Last4);
         }
 
+        [Fact]
+        public async Task CreateMobilepayPaymentMethodTest()
+        {
+            // given
+            var request = new PaymentMethodRequest()
+            {
+                Type = PaymentMethodType.Mobilepay,
+                Billing = new Billing()
+                {
+                    Name = "Richard Feynman",
+                    Phone = "4512345678",
+                    Address = new Address()
+                    {
+                        CountryISOCode = "DK"
+                    }
+                }
+            };
+            // when
+            var created = await _gateway.CreatePaymentMethod(request);
+            // then
+            Assert.Equal(PaymentMethodType.Mobilepay, created.Type);
+            Assert.Equal("Richard Feynman", created.Billing.Name);
+        }
+
         private PaymentMethodRequest CreateApplePayPaymentMethodRequest()
         {
             return new PaymentMethodRequest()
