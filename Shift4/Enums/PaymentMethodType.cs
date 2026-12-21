@@ -52,6 +52,9 @@ namespace Shift4.Enums
        [EnumMember(Value = "maxima")]
         Maxima,
 
+        [EnumMember(Value = "mobilepay")]
+        Mobilepay,
+
         [EnumMember(Value = "multibanco")]
         Multibanco,
 
